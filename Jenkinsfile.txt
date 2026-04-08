@@ -1,0 +1,32 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('Build') {
+            steps {
+                sh 'docker build -t webapp .'
+            }
+        }
+
+        stage('Test') {
+            steps {
+                sh 'docker run --rm webapp /bin/bash -c "apachectl configtest"'
+            }
+        }
+
+        stage('Deploy to Prod') {
+            when {
+                branch 'master'
+            }
+            steps {
+                sh 'docker run -d -p 80:80 --name webapp-prod webapp'
+            }
+        }
+    }
+
+    post {
+        always {
+            echo 'Pipeline completed.'
+        }
+    }
+}

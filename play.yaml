@@ -1,0 +1,13 @@
+- name: master tasks
+  hosts: localhost
+  become: true
+  tasks:
+    - name: execute tasks for master
+      script: master.sh
+
+- name: slave tasks
+  hosts: all
+  become: true
+  tasks:
+    - name: execute tasks for slave
+      script: slave.sh
